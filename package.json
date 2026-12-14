@@ -1,29 +1,30 @@
 {
-  "name": "vite-project",
+  "name": "mediawatch",
   "private": true,
-  "version": "0.0.0",
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "start": "vite",
-    "build": "vite build",
-    "lint": "oxlint",
-    "preview": "vite preview"
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/CRL-42/MediaWatch#readme",
+  "bugs": {
+    "url": "https://github.com/CRL-42/MediaWatch/issues"
   },
-  "dependencies": {
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.1",
-    "@mui/icons-material": "^9.6.0",
-    "@mui/material": "^9.6.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.7"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CRL-42/MediaWatch.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev:client": "npm run dev --workspace=client",
+    "dev:server": "npm run dev --workspace=server",
+    "build": "npm run build --workspace=client",
+    "lint": "oxlint client/src server"
   },
   "devDependencies": {
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.0",
-    "oxlint": "^1.94.0",
-    "vite": "^8.4.0"
+    "oxlint": "^1.94.0"
   }
 }
