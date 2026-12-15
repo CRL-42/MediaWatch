@@ -1,5 +1,5 @@
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -35,6 +35,28 @@ export default function SearchTMDB() {
     ),
   );
 
+  useEffect(() => {
+    const updateWatchlistIds = () =>
+      setWatchlistIds(
+        new Set(
+          getWatchlist().map(
+            (item) => `${item.media_type}-${item.id}`,
+          ),
+        ),
+      );
+
+    window.addEventListener(
+      "mediawatch-watchlist-updated",
+      updateWatchlistIds,
+    );
+
+    return () =>
+      window.removeEventListener(
+        "mediawatch-watchlist-updated",
+        updateWatchlistIds,
+      );
+  }, []);
+
   const requestUrl = useMemo(() => {
     if (!query) {
       return "";
@@ -52,16 +74,12 @@ export default function SearchTMDB() {
   const handleWatchlist = (event, item) => {
     event.stopPropagation();
     addToWatchlist(item);
-    setWatchlistIds(
-      (current) =>
-        new Set([...current, `${item.media_type}-${item.id}`]),
-    );
   };
 
   if (!query) {
     return (
       <Typography color="text.secondary">
-        Enter a title in the search bar to search TMDB.
+        Enter a title in the search bar to find movies and series.
       </Typography>
     );
   }
