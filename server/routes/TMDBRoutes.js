@@ -6,4 +6,8 @@ router.get("/search", (req, res) => {
   Controllers.TMDBController.search(req, res);
 });
 
+router.get("/:mediaType/:id", (req, res) => {
+  Controllers.TMDBController.getDetails(req, res);
+});
+
 module.exports = router;

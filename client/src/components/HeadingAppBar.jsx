@@ -13,10 +13,11 @@ import MenuItem from '@mui/material/MenuItem';
 import AdbIcon from '@mui/icons-material/Adb';
 import SearchIcon from '@mui/icons-material/Search';
 import InputBase from '@mui/material/InputBase';
+import { useNavigate } from 'react-router-dom';
 
 const settings = ['Logout'];
 
-const Search = styled('div')(({ theme }) => ({
+const Search = styled('form')(({ theme }) => ({
   position: 'relative',
   borderRadius: theme.shape.borderRadius,
   backgroundColor: alpha(theme.palette.common.white, 0.15),
@@ -32,11 +33,14 @@ const Search = styled('div')(({ theme }) => ({
   },
 }));
 
-const SearchIconWrapper = styled('div')(({ theme }) => ({
+const SearchIconWrapper = styled(IconButton)(({ theme }) => ({
   padding: theme.spacing(0, 2),
   height: '100%',
   position: 'absolute',
-  pointerEvents: 'none',
+  left: 0,
+  top: 0,
+  zIndex: 1,
+  borderRadius: theme.shape.borderRadius,
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
@@ -62,6 +66,8 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
 
 function HeadingAppBar() {
   const [anchorElUser, setAnchorElUser] = React.useState(null);
+  const [query, setQuery] = React.useState('');
+  const navigate = useNavigate();
 
   const handleOpenUserMenu = (event) => {
     setAnchorElUser(event.currentTarget);
@@ -69,6 +75,15 @@ function HeadingAppBar() {
 
   const handleCloseUserMenu = () => {
     setAnchorElUser(null);
+  };
+
+  const handleSearch = (event) => {
+    event.preventDefault();
+    const trimmedQuery = query.trim();
+
+    if (trimmedQuery) {
+      navigate(`/search?q=${encodeURIComponent(trimmedQuery)}`);
+    }
   };
 
   return (
@@ -128,13 +143,15 @@ function HeadingAppBar() {
           </Typography>
           </Box>
 
-          <Search>
-            <SearchIconWrapper>
+          <Search onSubmit={handleSearch}>
+            <SearchIconWrapper type="submit" aria-label="Search">
               <SearchIcon />
             </SearchIconWrapper>
             <StyledInputBase
               placeholder="Search…"
               inputProps={{ 'aria-label': 'search' }}
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
             />
           </Search>
 

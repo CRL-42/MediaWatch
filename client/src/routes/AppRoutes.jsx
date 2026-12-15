@@ -6,6 +6,7 @@ import DetailsPage from "../pages/DetailsPage";
 import SignInPage from '../pages/SignInPage';
 import SignUpPage from '../pages/SignUpPage';
 import PageNotFound from '../pages/PageNotFound';
+import SearchPage from '../pages/SearchPage';
 
 
 function AppRoutes(props) {
@@ -16,10 +17,10 @@ function AppRoutes(props) {
             
             <Route path="/signIn" element={<SignInPage />} />
             <Route path="/signUp" element={<SignUpPage />} />
+            <Route path="/search" element={<SearchPage />} />
+            <Route path="/details/:mediaType/:id" element={<DetailsPage />} />
 
-            <Route path="/watchlist" element={/*<ProtectedRoute>*/<WatchlistPage />/*</ProtectedRoute>*/} >
-              <Route path="/watchlist/details" element={<DetailsPage />} />
-            </Route>
+            <Route path="/watchlist" element={/*<ProtectedRoute>*/<WatchlistPage />/*</ProtectedRoute>*/} />
 
             <Route path="*" element={<PageNotFound />} />
         </Routes>
