@@ -1,7 +1,7 @@
 const express = require("express");
 const app = express();
-const PORT = process.env.PORT || 8080;
 require("dotenv").config();
+const PORT = process.env.PORT || 8080;
 
 let dbConnect = require("./dbConnect");
 
@@ -13,6 +13,9 @@ app.get("/", (req, res) => {
 
 let userRoutes = require('./routes/userRoutes');
 app.use('/api/users', userRoutes);
+
+let TMDBRoutes = require('./routes/TMDBRoutes');
+app.use('/api/tmdb', TMDBRoutes);
 
 // set port, listen for requests
 app.listen(PORT, () => {
