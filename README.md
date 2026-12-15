@@ -14,3 +14,14 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the Oxlint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+
+## Server-side TMDB search
+
+The server exposes `GET /api/media/search?q=<query>&page=<page>`. It forwards
+requests to TMDB's `/search/multi` endpoint using a server-side bearer token.
+
+1. Establish a bearer token with TMDB.
+2. Set `TMDB_API_TOKEN` to your TMDB bearer token.
+3. Start the server with `npm run dev:server`.
+
+The TMDB token is not sent to the client.
