@@ -1,11 +1,11 @@
 import HeadingAppBar from "../components/HeadingAppBar";
+import Details from "../components/Details";
 
 export default function DetailsPage() {
-
   return (
-    <div className="Detailspage"> 
+    <div className="Detailspage">
       <HeadingAppBar />
-      <h1>Details</h1>
+      <Details />
     </div>
-  ) 
+  );
 }

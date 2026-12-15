@@ -1,68 +1,67 @@
-import { useReducer, useEffect } from "react";
+import { useEffect, useState } from "react";
 
 const initialState = {
-    loading: false,
-    data: '',
-    error: '',
+  url: null,
+  loading: false,
+  data: null,
+  error: "",
 };
 
-function reducer(state, action) {
-    switch (action.type) {
-        case 'FETCH_START':
-            return {
-                ...state,
-                loading: true,
-                error: '',
-            };
-        case 'FETCH_SUCCESS':
-            return {
-                loading: false,
-                data: action.payload,
-                error: '',
-            };
-        case 'FETCH_ERROR':
-            return {
-                loading: false,
-                data: '',
-                error: action.payload,
-            };
-        default:
-            return state;
-    }
-}
-
 export function useData(url) {
-    const [state, dispatch] = useReducer(reducer, initialState);
+  const [state, setState] = useState(initialState);
 
-    useEffect(() => {
-        console.log('running fetch');
-        let ignore = false;
-        dispatch({ type: 'FETCH_START'});
+  useEffect(() => {
+    if (!url) {
+      return;
+    }
 
-            fetch(url)
-                .then(response => response.json())
-                
-                .then(data => {
-                    if (!ignore) {
-                        dispatch ({
-                            type: "FETCH_SUCCESS",
-                            payload: data
-                        })
-                    }
-                })
-                .catch(error => {
-                    if (!ignore) {
-                        dispatch({
-                            type: "FETCH_ERROR",
-                            payload: error.message
-                        })
-                    }
-                });
-            return () => {
-                console.log('cleanup fetch');
-                ignore = true;
-            };
-    }, [url])
+    const controller = new AbortController();
 
-    return state;
+    async function fetchData() {
+      try {
+        const response = await fetch(url, {
+          signal: controller.signal,
+        });
+        const payload = await response.json();
+
+        if (!response.ok) {
+          throw new Error(payload.error || "Request failed");
+        }
+
+        setState({
+          url,
+          loading: false,
+          data: payload,
+          error: "",
+        });
+      } catch (requestError) {
+        if (requestError.name !== "AbortError") {
+          setState({
+            url,
+            loading: false,
+            data: null,
+            error: requestError.message,
+          });
+        }
+      }
+    }
+
+    fetchData();
+    return () => controller.abort();
+  }, [url]);
+
+  if (!url) {
+    return initialState;
+  }
+
+  if (state.url !== url) {
+    return {
+      url,
+      loading: true,
+      data: null,
+      error: "",
+    };
+  }
+
+  return state;
 }
