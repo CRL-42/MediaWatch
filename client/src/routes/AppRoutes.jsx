@@ -1,6 +1,8 @@
 import { Routes, Route } from "react-router-dom";
 import ProtectedRoute from './ProtectedRoute'
 import HomePage from "../pages/HomePage";
+import WatchlistPage from "../pages/WatchlistPage";
+import DetailsPage from "../pages/DetailsPage";
 import SignInPage from '../pages/SignInPage';
 import SignUpPage from '../pages/SignUpPage';
 import PageNotFound from '../pages/PageNotFound';
@@ -10,9 +12,14 @@ function AppRoutes(props) {
     return (
         // Exercise 4.
         <Routes>
-            <Route index element={/*<ProtectedRoute>*/<HomePage {...props} />/*</ProtectedRoute>*/} />
+            <Route index element={<HomePage {...props} />} />
+            
             <Route path="/signIn" element={<SignInPage />} />
             <Route path="/signUp" element={<SignUpPage />} />
+
+            <Route path="/watchlist" element={/*<ProtectedRoute>*/<WatchlistPage />/*</ProtectedRoute>*/} >
+              <Route path="/watchlist/details" element={<DetailsPage />} />
+            </Route>
 
             <Route path="*" element={<PageNotFound />} />
         </Routes>
