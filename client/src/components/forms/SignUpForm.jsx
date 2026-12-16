@@ -1,4 +1,5 @@
 import * as React from 'react';
+import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Checkbox from '@mui/material/Checkbox';
@@ -66,6 +67,8 @@ export default function SignUpForm(props) {
   const [passwordErrorMessage, setPasswordErrorMessage] = React.useState('');
   const [nameError, setNameError] = React.useState(false);
   const [nameErrorMessage, setNameErrorMessage] = React.useState('');
+  const [serverError, setServerError] = React.useState('');
+  const [successMessage, setSuccessMessage] = React.useState('');
 
   const validateInputs = () => {
     const email = document.getElementById('email');
@@ -104,18 +107,40 @@ export default function SignUpForm(props) {
     return isValid;
   };
 
-  const handleSubmit = (event) => {
-    if (nameError || emailError || passwordError) {
-      event.preventDefault();
-      return;
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    
+    const form = event.currentTarget
+    if (!validateInputs()) return;
+
+    const data = new FormData(form);
+
+    setServerError('');
+    setSuccessMessage('');
+
+    try {
+      const response = await fetch("/api/users/create", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: data.get('name'),
+          email: data.get('email'),
+          password: data.get('password'),
+        }),
+      });
+
+      const payload = await response.json();
+
+      if (!response.ok) {
+        throw new Error(payload.error || "Unable to create account");
     }
-    const data = new FormData(event.currentTarget);
-    console.log({
-      name: data.get('name'),
-      lastName: data.get('lastName'),
-      email: data.get('email'),
-      password: data.get('password'),
-    });
+
+    setSuccessMessage('Account created. You can now sign in.');
+    form.reset();
+    }
+    catch (error) {
+      setServerError(error.message || 'Unable to connect to the server');
+    }
   };
 
   return (
@@ -137,8 +162,10 @@ export default function SignUpForm(props) {
             onSubmit={handleSubmit}
             sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}
           >
+            {serverError && <Alert severity="error">{serverError}</Alert>}
+            {successMessage && <Alert severity="success">{successMessage}</Alert>}
             <FormControl>
-              <FormLabel htmlFor="fullName">Full name</FormLabel>
+              <FormLabel htmlFor="name">Full name</FormLabel>
               <TextField
                 autoComplete="name"
                 name="name"
@@ -163,7 +190,7 @@ export default function SignUpForm(props) {
                 variant="outlined"
                 error={emailError}
                 helperText={emailErrorMessage}
-                color={passwordError ? 'error' : 'primary'}
+                color={emailError ? 'error' : 'primary'}
               />
             </FormControl>
             <FormControl>
@@ -190,7 +217,6 @@ export default function SignUpForm(props) {
               type="submit"
               fullWidth
               variant="contained"
-              onClick={validateInputs}
             >
               Sign up
             </Button>

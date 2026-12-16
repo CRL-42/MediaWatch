@@ -1,4 +1,6 @@
 import * as React from 'react';
+import { useNavigate } from "react-router-dom";
+import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Checkbox from '@mui/material/Checkbox';
@@ -13,6 +15,7 @@ import Typography from '@mui/material/Typography';
 import Stack from '@mui/material/Stack';
 import MuiCard from '@mui/material/Card';
 import { styled } from '@mui/material/styles';
+import { useUserContext } from "../../context/UserContext";
 import ForgotPassword from '../ForgotPassword';
 import AppTheme from '../../themes/AppTheme';
 import ColorModeSelect from '../../themes/ColorModeSelect';
@@ -66,7 +69,10 @@ export default function SignInForm(props) {
   const [passwordError, setPasswordError] = React.useState(false);
   const [passwordErrorMessage, setPasswordErrorMessage] = React.useState('');
   const [open, setOpen] = React.useState(false);
-
+  const navigate = useNavigate();
+  const { handleUpdateUser } = useUserContext();
+  const [serverError, setServerError] = React.useState("");
+  
   const handleClickOpen = () => {
     setOpen(true);
   };
@@ -75,16 +81,37 @@ export default function SignInForm(props) {
     setOpen(false);
   };
 
-  const handleSubmit = (event) => {
-    if (emailError || passwordError) {
-      event.preventDefault();
-      return;
-    }
-    const data = new FormData(event.currentTarget);
-    console.log({
-      email: data.get('email'),
-      password: data.get('password'),
-    });
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget
+    
+    if (!validateInputs()) return;
+
+    const data = new FormData(form);
+    setServerError("");
+
+    try {
+      const response = await fetch("/api/users/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: data.get('email'),
+          password: data.get('password'),
+        }),
+      });
+
+      const payload = await response.json();
+    
+      if (!response.ok) {
+        throw new Error(payload.error || "Unable to sign in.");
+      }
+
+      handleUpdateUser(payload.data);
+      navigate("/watchlist");
+    } 
+    catch (error) {
+      setServerError(error.message);
+  }
   };
 
   const validateInputs = () => {
@@ -139,6 +166,7 @@ export default function SignInForm(props) {
               gap: 2,
             }}
           >
+            {serverError && <Alert severity="error">{serverError}</Alert>}
             <FormControl>
               <FormLabel htmlFor="email">Email</FormLabel>
               <TextField
@@ -182,7 +210,6 @@ export default function SignInForm(props) {
               type="submit"
               fullWidth
               variant="contained"
-              onClick={validateInputs}
             >
               Sign in
             </Button>

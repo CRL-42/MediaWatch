@@ -12,6 +12,10 @@ router.post("/create", (req, res) => {
     Controllers.userController.createUser(req, res);
 });
 
+router.post("/login", (req, res) => {
+  Controllers.userController.loginUser(req, res);
+});
+
 // matches GET requests sent to /api/users/(id)
 router.get("/:id", (req, res) => {
   Controllers.userController.getUserById(req, res);
