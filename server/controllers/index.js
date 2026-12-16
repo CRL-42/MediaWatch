@@ -1,4 +1,6 @@
 module.exports = {
     userController: require('./userController'),
-    TMDBController: require('./TMDBController')
+    itemController: require('./itemController'),
+    watchlistController: require('./watchlistController'),
+    tmdbController: require('./tmdbController')
 }

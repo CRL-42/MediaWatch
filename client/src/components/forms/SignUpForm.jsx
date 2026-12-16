@@ -138,7 +138,7 @@ export default function SignUpForm(props) {
             sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}
           >
             <FormControl>
-              <FormLabel htmlFor="name">Full name</FormLabel>
+              <FormLabel htmlFor="fullName">Full name</FormLabel>
               <TextField
                 autoComplete="name"
                 name="name"

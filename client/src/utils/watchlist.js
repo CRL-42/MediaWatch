@@ -1,39 +1,39 @@
-const STORAGE_KEY = "mediawatch-watchlist";
+export async function getWatchlist() {
+  const response = await fetch("/api/watchlists");
+  const payload = await response.json();
 
-export function getWatchlist() {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    return stored ? JSON.parse(stored) : [];
-  } catch (error) {
-    console.error("Unable to read the MediaWatch watchlist:", error);
-    return [];
-  }
-}
-
-export function addToWatchlist(item) {
-  const watchlist = getWatchlist();
-
-  if (
-    watchlist.some(
-      (saved) =>
-        saved.id === item.id && saved.media_type === item.media_type,
-    )
-  ) {
-    return watchlist;
+  if (!response.ok) {
+    throw new Error(payload.error || "Unable to load watchlist");
   }
 
-  const updated = [...watchlist, item];
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-  window.dispatchEvent(new Event("mediawatch-watchlist-updated"));
-  return updated;
+  return payload.data;
 }
 
-export function removeFromWatchlist(item) {
-  const updated = getWatchlist().filter(
-    (saved) =>
-      saved.id !== item.id || saved.media_type !== item.media_type,
-  );
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+export async function addToWatchlist(item) {
+  const response = await fetch("/api/items/create", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(item),
+  });
+
+  const payload = await response.json();
+
+  if (!response.ok) {
+    throw new Error(payload.error || "Unable to add item");
+  }
+
   window.dispatchEvent(new Event("mediawatch-watchlist-updated"));
-  return updated;
+  return payload.data;
+}
+
+export async function removeFromWatchlist(item) {
+  const response = await fetch(`/api/watchlists/${item.watchlistId}`, {
+    method: "DELETE",
+  });
+
+  if (!response.ok) {
+    throw new Error("Unable to remove item");
+  }
+
+  window.dispatchEvent(new Event("mediawatch-watchlist-updated"));
 }

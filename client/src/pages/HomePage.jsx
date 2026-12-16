@@ -13,7 +13,7 @@ export default function HomePage() {
       <p>Your watchlist for everywhere</p>
         <Button 
           variant="outlined"
-          href="/signIn"
+          href="/signUp"
         >SIGN UP</Button>
         <Button 
           variant="outlined"
