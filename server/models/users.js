@@ -13,15 +13,11 @@ User.init(
       autoIncrement: true,
       primaryKey: true,
     },
-    firstName: {
+    fullName: {
       type: DataTypes.STRING,
       allowNull: false,
     },
-    lastName: {
-      type: DataTypes.STRING,
-      allowNull: false,
-    },
-    emailId: {
+    email: {
       type: DataTypes.STRING,
       allowNull: false,
       unique: true,

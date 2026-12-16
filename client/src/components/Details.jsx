@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -32,10 +32,46 @@ function getDate(details) {
 
 export default function Details() {
   const { mediaType, id } = useParams();
-  const [watchlistIds, setWatchlistIds] = useState(
-    () =>
-      new Set(getWatchlist().map((item) => `${item.media_type}-${item.id}`)),
-  );
+  const [watchlistIds, setWatchlistIds] = useState(new Set());
+  const [watchlistError, setWatchlistError] = useState("");
+
+  useEffect(() => {
+    let ignore = false;
+
+    const updateWatchlistIds = async () => {
+      try {
+        const items = await getWatchlist();
+        if (!ignore) {
+          setWatchlistIds(
+            new Set(
+              items.map(
+                (item) => `${item.media_type}-${item.ext_id}`,
+              ),
+            ),
+          );
+          setWatchlistError("");
+        }
+      } catch (requestError) {
+        if (!ignore) {
+          setWatchlistError(requestError.message);
+        }
+      }
+    };
+
+    window.addEventListener(
+      "mediawatch-watchlist-updated",
+      updateWatchlistIds,
+    );
+    updateWatchlistIds();
+
+    return () => {
+      ignore = true;
+      window.removeEventListener(
+        "mediawatch-watchlist-updated",
+        updateWatchlistIds,
+      );
+    };
+  }, []);
 
   const requestUrl =
     mediaType && id ? `/api/tmdb/${mediaType}/${id}` : null;
@@ -69,13 +105,19 @@ export default function Details() {
   const inWatchlist = watchlistIds.has(watchlistKey);
   const seasons = details.seasons?.filter((season) => season.season_number > 0);
 
-  const handleWatchlist = () => {
-    addToWatchlist({
-      ...details,
-      id: Number(id),
-      media_type: mediaType,
-    });
-    setWatchlistIds((current) => new Set([...current, watchlistKey]));
+  const handleWatchlist = async () => {
+    setWatchlistError("");
+
+    try {
+      await addToWatchlist({
+        ...details,
+        id: Number(id),
+        media_type: mediaType,
+      });
+      setWatchlistIds((current) => new Set([...current, watchlistKey]));
+    } catch (requestError) {
+      setWatchlistError(requestError.message);
+    }
   };
 
   return (
@@ -89,6 +131,9 @@ export default function Details() {
           >
             {inWatchlist ? "Added to watchlist" : "Add to watchlist"}
           </Button>
+          {watchlistError && (
+            <Typography color="error">{watchlistError}</Typography>
+          )}
         </Box>
 
         <Box
