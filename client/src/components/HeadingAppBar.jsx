@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { useNavigate, Link } from 'react-router-dom';
 import { styled, alpha } from '@mui/material/styles';
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
@@ -13,7 +14,6 @@ import MenuItem from '@mui/material/MenuItem';
 import AdbIcon from '@mui/icons-material/Adb';
 import SearchIcon from '@mui/icons-material/Search';
 import InputBase from '@mui/material/InputBase';
-import { useNavigate } from 'react-router-dom';
 
 const settings = ['Logout'];
 
@@ -108,8 +108,7 @@ function HeadingAppBar() {
           <Typography
             variant="h6"
             noWrap
-            component="a"
-            href="/"
+            component={Link} to="/watchlist"
             sx={{
               mr: 2,
               display: { xs: 'none', md: 'flex' },
@@ -127,8 +126,7 @@ function HeadingAppBar() {
           <Typography
             variant="h5"
             noWrap
-            component="a"
-            href="/"
+            component={Link} to="/watchlist"
             sx={{
               mr: 2,
               display: { xs: 'flex', md: 'none' },

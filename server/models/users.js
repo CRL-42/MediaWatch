@@ -13,7 +13,7 @@ User.init(
       autoIncrement: true,
       primaryKey: true,
     },
-    fullName: {
+    name: {
       type: DataTypes.STRING,
       allowNull: false,
     },

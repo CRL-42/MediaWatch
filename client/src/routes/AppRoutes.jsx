@@ -17,10 +17,10 @@ function AppRoutes(props) {
             
             <Route path="/signIn" element={<SignInPage />} />
             <Route path="/signUp" element={<SignUpPage />} />
-            <Route path="/search" element={<SearchPage />} />
-            <Route path="/details/:mediaType/:id" element={<DetailsPage />} />
 
-            <Route path="/watchlist" element={/*<ProtectedRoute>*/<WatchlistPage />/*</ProtectedRoute>*/} />
+            <Route path="/watchlist" element={<ProtectedRoute><WatchlistPage /></ProtectedRoute>} />
+            <Route path="/search" element={<ProtectedRoute><SearchPage /></ProtectedRoute>} />
+            <Route path="/details/:mediaType/:id" element={<ProtectedRoute><DetailsPage /></ProtectedRoute>} />
 
             <Route path="*" element={<PageNotFound />} />
         </Routes>
