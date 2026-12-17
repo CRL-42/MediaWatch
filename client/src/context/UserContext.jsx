@@ -9,8 +9,12 @@ export function UserProvidder(props) {
         setCurrentUser(user);
     };
 
+    const handleLogout = () => {
+        setCurrentUser({});
+    };
+
     return (
-        <UserContext.Provider value={{ currentUser, handleUpdateUser }}>
+        <UserContext.Provider value={{ currentUser, handleUpdateUser, handleLogout }}>
             {props.children}
         </UserContext.Provider>
     );
