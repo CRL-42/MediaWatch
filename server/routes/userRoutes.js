@@ -21,11 +21,6 @@ router.get("/:id", (req, res) => {
   Controllers.userController.getUserById(req, res);
 });
 
-// matches PUT requests to /api/users/(id)
-router.put("/:id", (req, res) => {
-  Controllers.userController.updateUser(req, res);
-});
-
 // matches DELETE requests to /api/users/(id)
 router.delete("/:id", (req, res) => {
   Controllers.userController.deleteUser(req, res);

@@ -11,14 +11,14 @@ export default function HomePage() {
       <h1>Home</h1>
       <p>Wellcome to MediaWatch</p>
       <p>Your watchlist for everywhere</p>
+      <Button 
+        variant="outlined"
+        href="/signIn"
+      >SIGN IN</Button>
         <Button 
           variant="outlined"
           href="/signUp"
         >SIGN UP</Button>
-        <Button 
-          variant="outlined"
-          href="/signIn"
-        >SIGN IN</Button>
       </Box>
     </div>
   ); 

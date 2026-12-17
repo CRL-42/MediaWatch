@@ -19,6 +19,7 @@ import {
   addToWatchlist,
   getWatchlist,
 } from "../utils/watchlist";
+import { useUserContext } from "../context/UserContext";
 
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500";
 
@@ -32,6 +33,7 @@ function getDate(details) {
 
 export default function Details() {
   const { mediaType, id } = useParams();
+  const { currentUser } = useUserContext();
   const [watchlistIds, setWatchlistIds] = useState(new Set());
   const [watchlistError, setWatchlistError] = useState("");
 
@@ -40,7 +42,7 @@ export default function Details() {
 
     const updateWatchlistIds = async () => {
       try {
-        const items = await getWatchlist();
+        const items = await getWatchlist(currentUser.id);
         if (!ignore) {
           setWatchlistIds(
             new Set(
@@ -71,7 +73,7 @@ export default function Details() {
         updateWatchlistIds,
       );
     };
-  }, []);
+  }, [currentUser.id]);
 
   const requestUrl =
     mediaType && id ? `/api/tmdb/${mediaType}/${id}` : null;
@@ -113,7 +115,7 @@ export default function Details() {
         ...details,
         id: Number(id),
         media_type: mediaType,
-      });
+      }, currentUser.id);
       setWatchlistIds((current) => new Set([...current, watchlistKey]));
     } catch (requestError) {
       setWatchlistError(requestError.message);

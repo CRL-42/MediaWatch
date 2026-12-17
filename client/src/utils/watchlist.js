@@ -1,5 +1,6 @@
-export async function getWatchlist() {
-  const response = await fetch("/api/watchlists");
+export async function getWatchlist(userId) {
+  const params = new URLSearchParams({ userId: String(userId) });
+  const response = await fetch(`/api/watchlists?${params.toString()}`);
   const payload = await response.json();
 
   if (!response.ok) {
@@ -9,11 +10,11 @@ export async function getWatchlist() {
   return payload.data;
 }
 
-export async function addToWatchlist(item) {
+export async function addToWatchlist(item, userId) {
   const response = await fetch("/api/items/create", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(item),
+    body: JSON.stringify({ ...item, userId }),
   });
 
   const payload = await response.json();
@@ -26,8 +27,9 @@ export async function addToWatchlist(item) {
   return payload.data;
 }
 
-export async function removeFromWatchlist(item) {
-  const response = await fetch(`/api/watchlists/${item.watchlistId}`, {
+export async function removeFromWatchlist(item, userId) {
+  const params = new URLSearchParams({ userId: String(userId) });
+  const response = await fetch(`/api/watchlists/${item.watchlistId}?${params.toString()}`, {
     method: "DELETE",
   });
 
