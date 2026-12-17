@@ -2,6 +2,7 @@
 const Models = require('../models');
 const { Op } = require('sequelize');
 
+// Formating data from TMDB to be added to mediawatch database.
 const mapTmdbItems = (item) => ({
   ext_id: item.ext_id ?? item.id,
   media_type: item.media_type,
@@ -24,6 +25,7 @@ const getItems = (req, res) => {
       });
 };
 
+// Search mySQL database content matching the query.
 const searchItems = (req, res) => {
   const query = typeof req.query.q === "string" ? req.query.q.trim() : "";
 
@@ -54,6 +56,7 @@ const searchItems = (req, res) => {
     });
 };
 
+// Checks mySQL database and adds item if match not found.
 const createItem = (req, res) => {
   const itemToSave = mapTmdbItems(req.body);
 

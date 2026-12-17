@@ -15,6 +15,26 @@ The React Compiler is not enabled on this template because of its impact on dev 
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
 
+## concurrently run server and client together
+
+Instal concurrently using 'npm install -D concurrently' to run both the server and client side in one comand.
+
+## dotenv file
+
+Create a .env file in the /server folder and fill with the below contents:
+
+DB_NAME=MediaWatchDB
+DB_USER=root
+DB_PASSWORD=root
+DB_HOST=localhost
+DB_PORT=3306
+PORT=8080
+TMDB_API_URL=https://api.themoviedb.org/3
+TMDB_API_TOKEN=TMDB_API_TOKEN
+
+Change the DB_USER and DB_PASSWORD to match your mySQL credentials.
+Change the TMDB_API_TOKEN to match your TMDB bearer token
+
 ## Server-side TMDB search
 
 The server exposes `GET /api/media/search?q=<query>&page=<page>`. It forwards

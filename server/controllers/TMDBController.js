@@ -1,6 +1,7 @@
 "use strict";
 const Services = require('../services');
 
+// Search TMDB for media content matching the query.
 const search = async (req, res) => {
   const query = typeof req.query.q === "string" ? req.query.q.trim() : "";
   const page = Number(req.query.page || 1);
@@ -49,6 +50,7 @@ const search = async (req, res) => {
   }
 };
 
+// Get details of the items from TMDB.
 const getDetails = async (req, res) => {
   const mediaType = req.params.mediaType;
   const id = Number(req.params.id);

@@ -14,6 +14,7 @@ import MenuItem from '@mui/material/MenuItem';
 import AdbIcon from '@mui/icons-material/Adb';
 import SearchIcon from '@mui/icons-material/Search';
 import InputBase from '@mui/material/InputBase';
+import { useUserContext } from '../context/UserContext';
 
 const settings = ['Logout'];
 
@@ -68,6 +69,7 @@ function HeadingAppBar() {
   const [anchorElUser, setAnchorElUser] = React.useState(null);
   const [query, setQuery] = React.useState('');
   const navigate = useNavigate();
+  const { handleLogout } = useUserContext();
 
   const handleOpenUserMenu = (event) => {
     setAnchorElUser(event.currentTarget);
@@ -75,6 +77,15 @@ function HeadingAppBar() {
 
   const handleCloseUserMenu = () => {
     setAnchorElUser(null);
+  };
+
+  const handleSettingClick = (setting) => {
+    handleCloseUserMenu();
+
+    if (setting === 'Logout') {
+      handleLogout();
+      navigate('/signIn');
+    }
   };
 
   const handleSearch = (event) => {
@@ -184,7 +195,7 @@ function HeadingAppBar() {
               onClose={handleCloseUserMenu}
             >
               {settings.map((setting) => (
-                <MenuItem key={setting} onClick={handleCloseUserMenu}>
+                <MenuItem key={setting} onClick={() => handleSettingClick(setting)}>
                   <Typography sx={{ textAlign: 'center' }}>{setting}</Typography>
                 </MenuItem>
               ))}
