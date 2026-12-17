@@ -10,6 +10,7 @@ import {
   removeFromWatchlist,
 } from "../utils/watchlist";
 import ItemCard from "./ItemCard";
+import { useUserContext } from "../context/UserContext";
 
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w342";
 
@@ -23,6 +24,7 @@ function getDate(item) {
 
 export default function Watchlist() {
   const navigate = useNavigate();
+  const { currentUser } = useUserContext();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -32,7 +34,7 @@ export default function Watchlist() {
 
     const updateWatchlist = async () => {
       try {
-        const watchlist = await getWatchlist();
+        const watchlist = await getWatchlist(currentUser.id);
         if (!ignore) {
           setItems(watchlist);
           setError("");
@@ -58,7 +60,7 @@ export default function Watchlist() {
         updateWatchlist,
       );
     };
-  }, []);
+  }, [currentUser.id]);
 
   if (loading) {
     return (
@@ -100,8 +102,8 @@ export default function Watchlist() {
               size="small"
               onClick={async () => {
                 try {
-                  await removeFromWatchlist(item);
-                  setItems(await getWatchlist());
+                  await removeFromWatchlist(item, currentUser.id);
+                  setItems(await getWatchlist(currentUser.id));
                   setError("");
                 } catch (requestError) {
                   setError(requestError.message);

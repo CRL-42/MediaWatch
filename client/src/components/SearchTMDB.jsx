@@ -8,6 +8,7 @@ import Typography from "@mui/material/Typography";
 import { useData } from "../hooks/useData";
 import { addToWatchlist, getWatchlist } from "../utils/watchlist";
 import ItemCard from "./ItemCard";
+import { useUserContext } from "../context/UserContext";
 
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w342";
 function getTitle(item) {
@@ -19,6 +20,7 @@ function getDate(item) {
 }
 
 export default function SearchTMDB() {
+  const { currentUser } = useUserContext();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const query = searchParams.get("q")?.trim() || "";
@@ -31,7 +33,7 @@ export default function SearchTMDB() {
 
     const updateWatchlistIds = async () => {
       try {
-        const items = await getWatchlist();
+        const items = await getWatchlist(currentUser.id);
         if (!ignore) {
           setWatchlistIds(
             new Set(
@@ -65,7 +67,7 @@ export default function SearchTMDB() {
         updateWatchlistIds,
       );
     };
-  }, []);
+  }, [currentUser.id]);
 
   const requestUrl = useMemo(() => {
     if (!query) {
@@ -112,7 +114,7 @@ export default function SearchTMDB() {
     setWatchlistError("");
 
     try {
-      await addToWatchlist(item);
+      await addToWatchlist(item, currentUser.id);
       setWatchlistIds(
         (current) =>
           new Set([...current, `${item.media_type}-${item.id}`]),

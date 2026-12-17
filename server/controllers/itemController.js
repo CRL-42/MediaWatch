@@ -14,17 +14,6 @@ const mapTmdbItems = (item) => ({
   poster_path: item.poster_path ?? null,
 });
 
-const getItems = (req, res) => {
-    Models.Item.findAll({})
-      .then((data) => {
-        res.status(200).send({result: 200, data: data})
-      })
-      .catch((err) => {
-        console.log(err);
-        res.status(500).send({result: 500, error: err.message});
-      });
-};
-
 // Search mySQL database content matching the query.
 const searchItems = (req, res) => {
   const query = typeof req.query.q === "string" ? req.query.q.trim() : "";
@@ -59,6 +48,14 @@ const searchItems = (req, res) => {
 // Checks mySQL database and adds item if match not found.
 const createItem = (req, res) => {
   const itemToSave = mapTmdbItems(req.body);
+  const userId = Number(req.body.userId);
+
+  if (!Number.isInteger(userId) || userId < 1) {
+    return res.status(400).send({
+      result: 400,
+      error: "A valid user id is required",
+    });
+  }
 
   Models.Item.findOrCreate({
     where: {
@@ -68,7 +65,6 @@ const createItem = (req, res) => {
     defaults: itemToSave,
   })
   .then(async ([item]) => {
-    const userId = req.body.userId || null;
     const existing = await Models.Watchlist.findOne({
       where: {
         itemId: item.id,
@@ -91,45 +87,7 @@ const createItem = (req, res) => {
   });
 };
 
-const getItemById = (req, res) => {
-  Models.Item.findByPk(req.params.id)
-    .then((data) => {
-      if (!data) {
-        return res.status(404).send({ result: 404, error: "item not found" });
-      }
-      res.status(200).send({ result: 200, data: data });
-    })
-    .catch((err) => {
-      console.log(err);
-      res.status(500).send({ result: 500, error: err.message });
-    });
-};
-
-const updateItem = (req, res) => {
-  Models.Item.update(req.body, {where: {id: req.params.id}, returning: true})
-  .then(data => {
-    res.status(200).send({result: 200, data: data});
-  }).catch((err) => {
-    console.log(err);
-    res.status(500).send({result: 500, error: err.message});
-  });
-};
-
-const deleteItem = (req, res) => {
-  Models.Item.destroy({where: {id: req.params.id}})
-  .then(data => {
-    res.status(200).send({result: 200, data: data});
-  }).catch((err) => {
-    console.log(err);
-    res.status(500).send({result: 500, error: err.message});
-  });
-};
-
 module.exports = {
-  getItems,
   searchItems,
-  getItemById,
   createItem,
-  updateItem,
-  deleteItem,
 };

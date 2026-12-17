@@ -4,8 +4,6 @@ const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, ".env") });
 const PORT = process.env.PORT || 8080;
 
-let dbConnect = require("./dbConnect");
-
 app.use(express.json());
 
 app.get("/", (req, res) => {
@@ -24,7 +22,12 @@ app.use('/api/watchlists', watchlistRoutes);
 let tmdbRoutes = require('./routes/tmdbRoutes');
 app.use('/api/tmdb', tmdbRoutes);
 
-// set port, listen for requests
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}.`);
-});
+if (require.main === module) {
+  require("./dbConnect");
+
+  app.listen(PORT, () => {
+    console.log(`Server running on http://localhost:${PORT}.`);
+  });
+}
+
+module.exports = app;

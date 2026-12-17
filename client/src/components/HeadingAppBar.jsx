@@ -84,7 +84,7 @@ function HeadingAppBar() {
 
     if (setting === 'Logout') {
       handleLogout();
-      navigate('/signIn');
+      navigate('/');
     }
   };
 

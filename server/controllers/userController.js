@@ -64,16 +64,6 @@ const getUserById = (req, res) => {
     });
 };
 
-const updateUser = (req, res) => {
-  Models.User.update(req.body, {where: {id: req.params.id}, returning: true})
-  .then(data => {
-    res.status(200).send({result: 200, data: data});
-  }).catch((err) => {
-    console.log(err);
-    res.status(500).send({result: 500, error: err.message});
-  });
-};
-
 const deleteUser = (req, res) => {
   Models.User.destroy({where: {id: req.params.id}})
   .then(data => {
@@ -134,7 +124,6 @@ module.exports = {
   getUsers,
   getUserById,
   createUser,
-  updateUser,
   deleteUser,
   loginUser,
 };
