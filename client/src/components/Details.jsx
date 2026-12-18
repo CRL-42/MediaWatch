@@ -83,7 +83,7 @@ export default function Details() {
   if (loading) {
     return (
       <Container maxWidth="lg" sx={{ py: 4 }}>
-        <Stack alignItems="center">
+        <Stack>
           <CircularProgress />
         </Stack>
       </Container>
@@ -166,7 +166,7 @@ export default function Details() {
               {title}
             </Typography>
 
-            <Stack direction="row" spacing={1} alignItems="center">
+            <Stack direction="row" spacing={1}>
               <Rating
                 readOnly
                 precision={0.1}
@@ -177,7 +177,7 @@ export default function Details() {
               </Typography>
             </Stack>
 
-            <Stack direction="row" spacing={1} flexWrap="wrap" sx={{ mt: 2 }}>
+            <Stack direction="row" spacing={1} sx={{ mt: 2 }}>
               {details.genres?.map((genre) => (
                 <Chip key={genre.id} label={genre.name} />
               ))}
@@ -226,7 +226,6 @@ export default function Details() {
                   <Stack
                     direction={{ xs: "column", sm: "row" }}
                     spacing={2}
-                    alignItems={{ xs: "stretch", sm: "center" }}
                   >
                     <Box size="small" sx={{ minWidth: 180 }}>
                       <Typography>{season.episode_count} episodes</Typography>
@@ -239,7 +238,7 @@ export default function Details() {
                         <MenuItem value="watched">Watched</MenuItem>
                       </Select>
                     </FormControl>
-                    <Stack direction="row" spacing={1} alignItems="center">
+                    <Stack direction="row" spacing={1}>
                       <Typography variant="body2">Rating</Typography>
                       <Rating precision={0.5} />
                     </Stack>

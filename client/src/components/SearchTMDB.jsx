@@ -134,7 +134,7 @@ export default function SearchTMDB() {
 
   if (loading || databaseLoading || watchlistLoading) {
     return (
-      <Stack alignItems="center" sx={{ py: 4 }}>
+      <Stack sx={{ py: 4 }}>
         <CircularProgress />
       </Stack>
     );

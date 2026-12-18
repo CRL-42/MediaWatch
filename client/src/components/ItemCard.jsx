@@ -34,7 +34,6 @@ export default function ItemCard({
         <Stack
           direction="row"
           spacing={1}
-          alignItems="center"
           sx={{ mt: 1 }}
         >
           <Rating readOnly precision={0.1} value={rating || 0} />

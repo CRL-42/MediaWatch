@@ -98,7 +98,7 @@ export default function SearchDB() {
 
   if (loading || watchlistLoading) {
     return (
-      <Stack alignItems="center" sx={{ py: 4 }}>
+      <Stack sx={{ py: 4 }}>
         <CircularProgress />
       </Stack>
     );
